@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>BlockRank — Minecraft Server List</title>
+  <meta name="description" content="Find the best Minecraft servers. Browse Survival, SMP, Skyblock, Factions, Prison, Minigames and more — vote daily for your favourites.">
+  <link rel="icon" href="/img/logo.svg" type="image/svg+xml">
+  <script src="/theme.js"></script>
+  <link rel="preload" href="/fonts/inter.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <header id="topbar" class="topbar"></header>
+
+  <section class="hero">
+    <div class="hero-inner">
+      <span class="eyebrow"><i data-icon="sparkles"></i> Live player counts · Java &amp; Bedrock</span>
+      <div class="hero-title"><h1>Find your next <span class="grad">Minecraft server</span></h1><span class="splash" aria-hidden="true"></span></div>
+      <p>Browse community-ranked servers, check who's online right now, and vote for your favourites to earn in-game rewards.</p>
+      <form class="searchbar" id="search-form" role="search">
+        <i data-icon="search"></i>
+        <input id="q" type="search" placeholder="Search by name, IP or game mode…" autocomplete="off" aria-label="Search servers">
+        <button class="btn btn-primary" type="submit">Search</button>
+      </form>
+      <div class="hero-stats" id="hero-stats"></div>
+    </div>
+    <div class="ground" aria-hidden="true"></div>
+  </section>
+
+  <main class="container">
+    <div class="layout">
+      <button class="btn btn-block filters-toggle" type="button" id="filters-toggle" aria-expanded="false"><i data-icon="search"></i> Filters &amp; game modes</button>
+      <aside class="filters" id="filters">
+        <div class="panel">
+          <div class="filter-group">
+            <h3>Edition</h3>
+            <select id="f-edition" aria-label="Edition">
+              <option value="">Java &amp; Bedrock</option>
+              <option value="java">Java Edition</option>
+              <option value="bedrock">Bedrock Edition</option>
+            </select>
+          </div>
+          <div class="filter-group">
+            <h3>Version</h3>
+            <select id="f-version" aria-label="Version"><option value="">Any version</option></select>
+          </div>
+          <div class="filter-group">
+            <h3>Country</h3>
+            <select id="f-country" aria-label="Country"><option value="">Any country</option></select>
+          </div>
+          <div class="filter-group">
+            <label class="check"><input type="checkbox" id="f-online"> Online servers only</label>
+          </div>
+          <div class="filter-group">
+            <h3>Game modes</h3>
+            <div class="cat-list" id="f-cats"></div>
+          </div>
+        </div>
+        <a class="btn btn-gold btn-block" href="/dashboard#add">+ Add your server</a>
+        <div id="ad-side"></div>
+      </aside>
+
+      <div>
+        <div id="ad-top" class="ad-wrap"></div>
+
+        <section id="sotw-wrap" class="promo-section hidden"><div id="sotw"></div></section>
+
+        <section id="gold-wrap" class="promo-section hidden">
+          <h2 class="section-title gold-title"><i data-icon="star"></i>Gold Servers <a class="section-cta" href="/advertise#gold">Bid for a gold slot →</a></h2>
+          <div class="server-list" id="gold"></div>
+        </section>
+
+        <section id="sponsor-wrap" class="promo-section hidden">
+          <h2 class="section-title"><i data-icon="gem"></i>Sponsored Servers <a class="section-cta" href="/advertise#sponsor">Get sponsored →</a></h2>
+          <div class="server-list" id="sponsored"></div>
+        </section>
+
+        <div class="toolbar">
+          <span class="count" id="count"></span>
+          <select id="sort" aria-label="Sort by">
+            <option value="votes">Sort: Most votes</option>
+            <option value="players">Sort: Most players</option>
+            <option value="rating">Sort: Best rated</option>
+            <option value="uptime">Sort: Best uptime</option>
+            <option value="newest">Sort: Newest</option>
+            <option value="random">Sort: Random</option>
+          </select>
+        </div>
+        <div id="list" class="server-list">
+          <div class="skeleton"></div><div class="skeleton"></div><div class="skeleton"></div>
+        </div>
+        <nav class="pagination" id="pagination"></nav>
+      </div>
+    </div>
+  </main>
+
+  <footer id="footer"></footer>
+
+  <script src="/common.js"></script>
+  <script src="/list.js"></script>
+</body>
+</html>

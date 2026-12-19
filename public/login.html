@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>Log in — BlockRank</title>
+  <link rel="icon" href="/img/logo.svg" type="image/svg+xml">
+  <script src="/theme.js"></script>
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <header id="topbar" class="topbar"></header>
+
+  <main class="container">
+    <div class="auth-wrap">
+      <div class="tabs" id="tabs">
+        <a class="tab" id="tab-login" href="/login">Log in</a>
+        <a class="tab" id="tab-register" href="/register">Register</a>
+      </div>
+      <div class="panel">
+        <!-- log in / register -->
+        <form class="stack" id="auth-form">
+          <p class="muted" id="auth-intro" style="margin:0 0 4px"></p>
+          <div class="field">
+            <label for="username">Username</label>
+            <input id="username" autocomplete="username" maxlength="20" required>
+          </div>
+          <div class="field register-only">
+            <label for="email">Email <span class="muted">(recommended, for password resets and receipts)</span></label>
+            <input id="email" type="email" autocomplete="email" maxlength="200">
+          </div>
+          <div class="field">
+            <label for="password">Password</label>
+            <input id="password" type="password" required>
+          </div>
+          <div class="field register-only">
+            <label for="password2">Confirm password</label>
+            <input id="password2" type="password" autocomplete="new-password">
+          </div>
+          <div class="register-only" id="captcha"></div>
+          <div class="msg err" id="auth-msg"></div>
+          <button class="btn btn-primary btn-lg" type="submit" id="submit-btn"></button>
+          <a class="login-only forgot-link" href="/forgot">Forgot your password?</a>
+        </form>
+
+        <!-- two-step login code -->
+        <form class="stack hidden" id="code-form">
+          <h2 class="panel-title" style="margin:0"><i data-icon="shield"></i>Two-step login</h2>
+          <p class="muted" style="margin:0">Enter the 6-digit code from your authenticator app. Lost your phone? Use one of your backup codes.</p>
+          <input id="code" inputmode="numeric" autocomplete="one-time-code" maxlength="12" placeholder="123456" required class="code-input">
+          <div class="msg err" id="code-msg"></div>
+          <button class="btn btn-primary btn-lg" type="submit">Verify</button>
+        </form>
+
+        <!-- forgot password -->
+        <form class="stack hidden" id="forgot-form">
+          <h2 class="panel-title" style="margin:0"><i data-icon="shield"></i>Reset your password</h2>
+          <p class="muted" style="margin:0">Enter your username or email. If the account has an email address, we'll send a link to choose a new password.</p>
+          <div class="field"><label for="login">Username or email</label><input id="login" autocomplete="username" required maxlength="200"></div>
+          <div class="msg" id="forgot-msg"></div>
+          <button class="btn btn-primary btn-lg" type="submit">Send reset link</button>
+          <a class="forgot-link" href="/login">Back to log in</a>
+        </form>
+
+        <!-- choose a new password (from the email link) -->
+        <form class="stack hidden" id="reset-form">
+          <h2 class="panel-title" style="margin:0"><i data-icon="shield"></i>Choose a new password</h2>
+          <div class="field"><label for="newpw">New password</label><input id="newpw" type="password" minlength="8" autocomplete="new-password" required></div>
+          <div class="field"><label for="newpw2">Confirm new password</label><input id="newpw2" type="password" minlength="8" autocomplete="new-password" required></div>
+          <div class="msg err" id="reset-msg"></div>
+          <button class="btn btn-primary btn-lg" type="submit">Save new password</button>
+        </form>
+      </div>
+    </div>
+  </main>
+
+  <footer id="footer"></footer>
+
+  <script src="/common.js"></script>
+  <script src="/auth.js"></script>
+</body>
+</html>

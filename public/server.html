@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Server — BlockRank</title>
+  <link rel="icon" href="/img/logo.svg" type="image/svg+xml">
+  <script src="/theme.js"></script>
+  <link rel="preload" href="/fonts/inter.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <header id="topbar" class="topbar"></header>
+
+  <main class="container">
+    <a class="back" href="/">‹ Back to server list</a>
+    <div id="detail"><div class="skeleton" style="height:360px"></div></div>
+  </main>
+
+  <dialog id="report-dialog">
+    <form class="dialog-body" id="report-form">
+      <h2>Report server</h2>
+      <div class="field">
+        <label for="r-reason">Reason</label>
+        <select id="r-reason" required></select>
+      </div>
+      <div class="field">
+        <label for="r-details">Details (optional)</label>
+        <textarea id="r-details" maxlength="1000" style="min-height:90px" placeholder="What's wrong?"></textarea>
+      </div>
+      <div class="msg err" id="report-msg"></div>
+      <div class="dialog-foot">
+        <button type="button" class="btn" data-close>Cancel</button>
+        <button type="submit" class="btn btn-danger">Send report</button>
+      </div>
+    </form>
+  </dialog>
+
+  <footer id="footer"></footer>
+
+  <script src="/common.js"></script>
+  <script src="/detail.js"></script>
+</body>
+</html>
